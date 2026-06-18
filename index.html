@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Bagel Bus — Stamp Card</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=DM+Sans:wght@400;500;700;800&display=swap');
+
+    :root {
+      --teal:        #2099A8;
+      --teal-dark:   #1A6272;
+      --teal-deep:   #1A4D5C;
+      --teal-light:  #CBE9ED;
+      --teal-pale:   #EAF6F8;
+      --sand:        #E5D0A8;
+      --sand-dark:   #C9B080;
+      --sand-light:  #F5EDD8;
+      --orange:      #F2A043;
+      --orange-dark: #D4812A;
+      --white:       #FFFFFF;
+      --off-white:   #FAFAF8;
+      --ink:         #1A3540;
+      --ink-mid:     #2D5566;
+      --ink-soft:    #4A7585;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--teal-deep);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 48px;
+    }
+
+    /* ── Top band ── */
+    .top-band {
+      width: 100%;
+      background: var(--teal-deep);
+      padding: 36px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .logo-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 3px solid var(--sand-dark);
+      box-shadow: 0 6px 24px rgba(0,0,0,.35);
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: 'Pacifico', cursive;
+      font-size: 15px;
+      line-height: 1.15;
+      text-align: center;
+      color: var(--teal);
+      letter-spacing: -0.3px;
+    }
+    .logo-bus {
+      font-size: 11px;
+      color: var(--teal-dark);
+    }
+
+    .brand-tagline {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--teal-light);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    /* ── Main body ── */
+    .body-wrap {
+      width: 100%;
+      background: var(--off-white);
+      border-radius: 28px 28px 0 0;
+      margin-top: -2px;
+      padding: 28px 20px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 380px;
+      padding: 22px 20px 24px;
+      border: 1.5px solid var(--teal-light);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--orange), var(--teal));
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 18px;
+      color: var(--teal-dark);
+      line-height: 1.2;
+    }
+    .card-subtitle {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+    .card-badge {
+      background: var(--teal-pale);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-light);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+
+    /* ── Progress ── */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--teal-pale);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--teal-light);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-dark), var(--teal), var(--orange));
+      border-radius: 99px;
+      transition: width .5s cubic-bezier(.34,1.56,.64,1);
+      width: 0%;
+    }
+    .progress-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* ── Stamp grid ── */
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+    .stamp-slot {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px dashed var(--teal-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: var(--teal-pale);
+      transition: all .35s cubic-bezier(.34,1.56,.64,1);
+      position: relative;
+    }
+    .stamp-slot.filled {
+      border: 2px solid var(--teal);
+      background: var(--teal-light);
+      box-shadow: 0 2px 8px rgba(32,153,168,.2);
+    }
+    .stamp-slot.filled .stamp-icon {
+      animation: stampIn .4s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .stamp-slot.new-stamp {
+      animation: stampBounce .5s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes stampIn {
+      from { transform: scale(0) rotate(-20deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+    @keyframes stampBounce {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.18); }
+      70%  { transform: scale(.94); }
+      100% { transform: scale(1); }
+    }
+    .stamp-icon { font-size: 20px; line-height: 1; display: block; }
+    .empty-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--teal-light);
+    }
+
+    /* ── Stamp button ── */
+    .btn-stamp {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: var(--teal);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(32,153,168,.35);
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: .2px;
+    }
+    .btn-stamp:active {
+      transform: scale(.97);
+      box-shadow: 0 2px 8px rgba(32,153,168,.25);
+    }
+    .btn-stamp:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* ── Settings row ── */
+    .settings-row {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+    .btn-settings {
+      background: none;
+      border: 1.5px solid rgba(32,153,168,.25);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: background .15s, border-color .15s;
+    }
+    .btn-settings:active { background: rgba(32,153,168,.06); }
+
+    /* ── History ── */
+    .history {
+      width: 100%;
+      max-width: 380px;
+      margin-top: 4px;
+    }
+    .history-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+    .history-item {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 1px solid rgba(32,153,168,.12);
+      animation: slideIn .3s ease both;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(-10px); opacity: 0; }
+      to   { transform: translateX(0);     opacity: 1; }
+    }
+    .history-icon { font-size: 20px; flex-shrink: 0; }
+    .history-text { flex: 1; }
+    .history-text strong {
+      display: block; font-size: 13px; font-weight: 700; color: var(--ink);
+    }
+    .history-text span {
+      font-size: 11px; color: var(--ink-soft); font-weight: 500;
+    }
+    .history-badge {
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(74,117,133,.1);
+      color: var(--teal-dark);
+      border: 1px solid rgba(32,153,168,.2);
+    }
+    .history-badge.stamp-badge {
+      background: rgba(242,160,67,.1);
+      color: var(--orange-dark);
+      border-color: rgba(242,160,67,.25);
+    }
+
+    /* ── PIN overlay ── */
+    .pin-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,77,92,.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 150;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .pin-overlay.active {
+      display: flex;
+      animation: fadeIn .25s ease both;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .pin-sheet {
+      background: var(--off-white);
+      border-radius: 28px 28px 0 0;
+      padding: 26px 22px 38px;
+      width: 100%;
+      max-width: 400px;
+      animation: slideUp .3s cubic-bezier(.34,1.3,.64,1) both;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to   { transform: translateY(0); }
+    }
+
+    .pin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .pin-header-left { display: flex; align-items: center; gap: 10px; }
+    .pin-lock-icon { font-size: 20px; }
+    .pin-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 16px;
+      color: var(--teal-dark);
+    }
+    .pin-subtitle {
+      font-size: 11.5px; color: var(--ink-soft); font-weight: 500;
+    }
+    .btn-pin-close {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: none; background: rgba(32,153,168,.12);
+      color: var(--ink-soft); font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+
+    .pin-change-step {
+      font-size: 11px; font-weight: 700; color: var(--teal);
+      text-align: center; margin-bottom: 4px;
+      letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .pin-dots {
+      display: flex; justify-content: center; gap: 14px; margin-bottom: 22px;
+    }
+    .pin-dot {
+      width: 15px; height: 15px; border-radius: 50%;
+      border: 2px solid var(--teal-light);
+      background: transparent; transition: all .2s;
+    }
+    .pin-dot.filled { background: var(--teal); border-color: var(--teal); transform: scale(1.1); }
+    .pin-dot.error  { background: #c0392b; border-color: #c0392b; }
+    .pin-dots.shake { animation: shake .4s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes shake {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-5px); }
+      40%, 60% { transform: translateX(5px); }
+    }
+    .pin-error-msg {
+      text-align: center; font-size: 11.5px; font-weight: 700;
+      color: #c0392b; height: 16px; margin-bottom: 14px; margin-top: -12px;
+    }
+
+    .pin-numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .pin-key {
+      aspect-ratio: 1.6;
+      border: none; border-radius: 14px;
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 22px; font-weight: 800;
+      cursor: pointer;
+      transition: transform .1s, background .1s;
+      border: 1.5px solid rgba(32,153,168,.15);
+    }
+    .pin-key:active { transform: scale(.93); background: var(--teal-pale); }
+    .pin-key.pin-del { font-size: 17px; color: var(--ink-soft); }
+    .pin-key.pin-enter {
+      background: var(--teal); color: var(--white); border-color: transparent;
+      box-shadow: 0 4px 14px rgba(32,153,168,.3);
+    }
+    .pin-key.pin-enter:active { background: var(--teal-dark); }
+    .pin-key:disabled { opacity: .35; cursor: not-allowed; }
+
+    /* ── Reward overlay ── */
+    .reward-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(26,77,92,.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .reward-overlay.active {
+      display: flex;
+      animation: fadeIn .3s ease both;
+    }
+    .reward-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 36px 26px;
+      width: 100%; max-width: 330px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      border: 2px solid var(--teal);
+      animation: popUp .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes popUp {
+      from { transform: scale(.7) translateY(30px); opacity: 0; }
+      to   { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .reward-emoji {
+      font-size: 62px; margin-bottom: 10px; display: block;
+      animation: spinIn 1s ease-out both;
+    }
+    @keyframes spinIn {
+      from { transform: rotate(-30deg) scale(.5); opacity: 0; }
+      to   { transform: rotate(0deg) scale(1); opacity: 1; }
+    }
+    .reward-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 24px; color: var(--teal-dark); margin-bottom: 6px;
+    }
+    .reward-msg {
+      font-size: 14.5px; color: var(--ink-soft); font-weight: 500;
+      margin-bottom: 6px; line-height: 1.55;
+    }
+    .reward-coupon {
+      background: var(--teal); color: var(--white);
+      border-radius: 14px; padding: 14px 18px; margin: 18px 0;
+      font-weight: 800; font-size: 17px;
+      box-shadow: 0 5px 16px rgba(32,153,168,.35);
+    }
+    .reward-coupon small {
+      display: block; font-size: 10px; font-weight: 600;
+      opacity: .8; margin-bottom: 3px; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .btn-claim {
+      width: 100%; padding: 14px; border: none; border-radius: 14px;
+      background: var(--orange); color: var(--white);
+      font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(242,160,67,.35);
+      transition: transform .15s; margin-bottom: 10px;
+    }
+    .btn-claim:active { transform: scale(.97); }
+    .btn-dismiss {
+      width: 100%; padding: 11px;
+      border: 1.5px solid rgba(32,153,168,.25); border-radius: 14px;
+      background: transparent; color: var(--ink-soft);
+      font-family: 'DM Sans', sans-serif; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; transition: background .15s;
+    }
+    .btn-dismiss:active { background: var(--teal-pale); }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--teal-dark); color: var(--white);
+      padding: 11px 22px; border-radius: 99px;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13.5px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.25); z-index: 300;
+      animation: fadeIn .3s ease both;
+      white-space: nowrap;
+    }
+
+    /* ── Confetti ── */
+    .confetti-container {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 200; overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute; width: 10px; height: 10px; border-radius: 2px;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top brand band -->
+  <div class="top-band">
+    <div class="logo-circle">
+      <div class="logo-text">
+        <span style="display:block">Bagel</span>
+        <span class="logo-bus">Bus</span>
+      </div>
+    </div>
+    <div class="brand-tagline">Loyalty Stamp Card</div>
+  </div>
+
+  <!-- White body -->
+  <div class="body-wrap">
+
+    <!-- Stamp Card -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Stamp Card</div>
+          <div class="card-subtitle">1 stamp per bagel • Free bagel at 10!</div>
+        </div>
+        <div class="card-badge" id="progressBadge">0 / 10</div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-row">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-label" id="progressLabel">0%</div>
+      </div>
+
+      <!-- Stamp grid -->
+      <div class="stamp-grid" id="stampGrid"></div>
+
+      <!-- Stamp button -->
+      <button class="btn-stamp" id="btnStamp" onclick="addStamp()">
+        🥯&nbsp; Tap to Add Stamp
+      </button>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings-row">
+      <button class="btn-settings" onclick="openPinChange()">⚙️ Staff Settings</button>
+    </div>
+
+    <!-- History -->
+    <div class="history" id="history">
+      <div class="history-title">Recent Activity</div>
+      <div id="historyList"></div>
+    </div>
+
+  </div><!-- /body-wrap -->
+
+  <!-- PIN overlay -->
+  <div class="pin-overlay" id="pinOverlay">
+    <div class="pin-sheet">
+      <div class="pin-header">
+        <div class="pin-header-left">
+          <span class="pin-lock-icon">🔐</span>
+          <div>
+            <div class="pin-title" id="pinTitle">Staff Auth</div>
+            <div class="pin-subtitle" id="pinSubtitle">Enter staff PIN to add stamp</div>
+          </div>
+        </div>
+        <button class="btn-pin-close" onclick="closePinOverlay()">×</button>
+      </div>
+
+      <div class="pin-change-step" id="pinChangeStep"></div>
+
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot" id="dot0"></div>
+        <div class="pin-dot" id="dot1"></div>
+        <div class="pin-dot" id="dot2"></div>
+        <div class="pin-dot" id="dot3"></div>
+      </div>
+      <div class="pin-error-msg" id="pinErrorMsg"></div>
+
+      <div class="pin-numpad">
+        <button class="pin-key" onclick="pinInput('1')">1</button>
+        <button class="pin-key" onclick="pinInput('2')">2</button>
+        <button class="pin-key" onclick="pinInput('3')">3</button>
+        <button class="pin-key" onclick="pinInput('4')">4</button>
+        <button class="pin-key" onclick="pinInput('5')">5</button>
+        <button class="pin-key" onclick="pinInput('6')">6</button>
+        <button class="pin-key" onclick="pinInput('7')">7</button>
+        <button class="pin-key" onclick="pinInput('8')">8</button>
+        <button class="pin-key" onclick="pinInput('9')">9</button>
+        <button class="pin-key pin-del" onclick="pinDelete()">⌫</button>
+        <button class="pin-key" onclick="pinInput('0')">0</button>
+        <button class="pin-key pin-enter" id="pinEnterBtn" onclick="pinConfirm()" disabled>→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward overlay -->
+  <div class="reward-overlay" id="rewardOverlay">
+    <div class="reward-card">
+      <span class="reward-emoji">🎉</span>
+      <div class="reward-title">You did it!</div>
+      <div class="reward-msg">10 stamps collected!<br>Here's your well-earned reward ✨</div>
+      <div class="reward-coupon">
+        <small>Your Reward</small>
+        🥯 One Free Bagel!
+      </div>
+      <button class="btn-claim" onclick="claimReward()">Claim Reward →</button>
+      <button class="btn-dismiss" onclick="dismissReward()">Claim later</button>
+    </div>
+  </div>
+
+  <!-- Confetti -->
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <script>
+    const TOTAL = 10;
+    const DEFAULT_PIN = '1234';
+
+    let stamps        = parseInt(localStorage.getItem('bagelbus_stamps') || '0');
+    let log           = JSON.parse(localStorage.getItem('bagelbus_history') || '[]');
+    let rewardPending = localStorage.getItem('bagelbus_reward') === 'true';
+    let staffPin      = localStorage.getItem('bagelbus_pin') || DEFAULT_PIN;
+
+    function save() {
+      localStorage.setItem('bagelbus_stamps',  stamps);
+      localStorage.setItem('bagelbus_history', JSON.stringify(log));
+      localStorage.setItem('bagelbus_reward',  rewardPending);
+      localStorage.setItem('bagelbus_pin',     staffPin);
+    }
+
+    // ── Render ──────────────────────────────────────────────
+    function render(newIdx = -1) {
+      const pct = Math.round((stamps / TOTAL) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = pct + '%';
+      document.getElementById('progressBadge').textContent = stamps + ' / ' + TOTAL;
+
+      const grid = document.getElementById('stampGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < TOTAL; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'stamp-slot' + (i < stamps ? ' filled' : '');
+        if (i === newIdx) slot.classList.add('new-stamp');
+        if (i < stamps) {
+          const icon = document.createElement('span');
+          icon.className = 'stamp-icon';
+          icon.textContent = '🥯';
+          slot.appendChild(icon);
+        } else {
+          const dot = document.createElement('div');
+          dot.className = 'empty-dot';
+          slot.appendChild(dot);
+        }
+        grid.appendChild(slot);
+      }
+
+      document.getElementById('btnStamp').disabled = rewardPending;
+      renderLog();
+    }
+
+    function renderLog() {
+      const list = document.getElementById('historyList');
+      const section = document.getElementById('history');
+      if (log.length === 0) { section.style.display = 'none'; return; }
+      section.style.display = 'block';
+      list.innerHTML = '';
+      [...log].reverse().slice(0, 8).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'history-item';
+        div.innerHTML = `
+          <div class="history-icon">${item.icon}</div>
+          <div class="history-text">
+            <strong>${item.title}</strong>
+            <span>${item.time}</span>
+          </div>
+          <div class="history-badge ${item.type === 'stamp' ? 'stamp-badge' : ''}">${item.badge}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // ── PIN state ────────────────────────────────────────────
+    let pinBuffer  = '';
+    let pinMode    = 'stamp';
+    let pinNewTemp = '';
+
+    function resetPinUI(title, subtitle, step = '') {
+      pinBuffer = '';
+      document.getElementById('pinTitle').textContent      = title;
+      document.getElementById('pinSubtitle').textContent   = subtitle;
+      document.getElementById('pinChangeStep').textContent = step;
+      document.getElementById('pinErrorMsg').textContent   = '';
+      document.getElementById('pinEnterBtn').disabled = true;
+      document.getElementById('pinDots').classList.remove('shake');
+      for (let i = 0; i < 4; i++) {
+        const d = document.getElementById('dot' + i);
+        d.classList.remove('filled', 'error');
+      }
+    }
+
+    function updateDots() {
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('dot' + i).classList.toggle('filled', i < pinBuffer.length);
+        document.getElementById('dot' + i).classList.remove('error');
+      }
+      document.getElementById('pinEnterBtn').disabled = pinBuffer.length < 4;
+    }
+
+    function pinInput(digit) {
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += digit;
+      updateDots();
+      if (pinBuffer.length === 4) pinConfirm();
+    }
+
+    function pinDelete() {
+      pinBuffer = pinBuffer.slice(0, -1);
+      updateDots();
+    }
+
+    function pinConfirm() {
+      if (pinBuffer.length < 4) return;
+
+      if (pinMode === 'stamp') {
+        if (pinBuffer === staffPin) { closePinOverlay(); doAddStamp(); }
+        else showPinError('Wrong PIN. Try again.');
+
+      } else if (pinMode === 'change_verify') {
+        if (pinBuffer === staffPin) {
+          pinMode = 'change_new';
+          resetPinUI('New PIN', 'Enter a new 4-digit PIN', 'Step 2 of 3');
+        } else showPinError('Current PIN is incorrect.');
+
+      } else if (pinMode === 'change_new') {
+        pinNewTemp = pinBuffer;
+        pinMode = 'change_confirm';
+        resetPinUI('Confirm PIN', 'Re-enter your new PIN', 'Step 3 of 3');
+
+      } else if (pinMode === 'change_confirm') {
+        if (pinBuffer === pinNewTemp) {
+          staffPin = pinBuffer;
+          save();
+          closePinOverlay();
+          showToast('PIN updated successfully ✓');
+        } else {
+          pinNewTemp = '';
+          pinMode = 'change_new';
+          showPinError("PINs don't match. Try again.");
+          setTimeout(() => resetPinUI('New PIN', 'Enter a new 4-digit PIN', 'Step 2 of 3'), 900);
+        }
+      }
+    }
+
+    function showPinError(msg) {
+      for (let i = 0; i < 4; i++) document.getElementById('dot' + i).classList.add('error');
+      document.getElementById('pinErrorMsg').textContent = msg;
+      const dots = document.getElementById('pinDots');
+      dots.classList.remove('shake');
+      void dots.offsetWidth;
+      dots.classList.add('shake');
+      setTimeout(() => {
+        pinBuffer = '';
+        updateDots();
+        document.getElementById('pinDots').classList.remove('shake');
+        document.getElementById('pinErrorMsg').textContent = '';
+      }, 900);
+    }
+
+    function openPinOverlay() {
+      if (rewardPending) return;
+      pinMode = 'stamp';
+      resetPinUI('Staff Auth', 'Enter staff PIN to add stamp');
+      document.getElementById('pinOverlay').classList.add('active');
+    }
+
+    function closePinOverlay() {
+      document.getElementById('pinOverlay').classList.remove('active');
+    }
+
+    function openPinChange() {
+      pinMode = 'change_verify';
+      pinNewTemp = '';
+      resetPinUI('Change PIN', 'Enter your current PIN', 'Step 1 of 3');
+      document.getElementById('pinOverlay').classList.add('active');
+    }
+
+    // ── Stamp logic ──────────────────────────────────────────
+    function addStamp() { openPinOverlay(); }
+
+    function doAddStamp() {
+      const prev = stamps;
+      stamps = Math.min(stamps + 1, TOTAL);
+      log.push({ type: 'stamp', icon: '🥯', title: 'Bagel purchased', time: formatTime(new Date()), badge: '+1 stamp' });
+      save();
+      render(prev);
+      if (stamps >= TOTAL) {
+        rewardPending = true;
+        save();
+        setTimeout(showReward, 600);
+      }
+    }
+
+    // ── Reward ────────────────────────────────────────────────
+    function showReward() {
+      document.getElementById('rewardOverlay').classList.add('active');
+      shootConfetti();
+    }
+
+    function claimReward() {
+      log.push({ type: 'reward', icon: '🎁', title: 'Free bagel claimed!', time: formatTime(new Date()), badge: '1 free bagel' });
+      stamps = 0; rewardPending = false;
+      save();
+      document.getElementById('rewardOverlay').classList.remove('active');
+      render();
+    }
+
+    function dismissReward() {
+      document.getElementById('rewardOverlay').classList.remove('active');
+    }
+
+    // ── Toast ─────────────────────────────────────────────────
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2400);
+    }
+
+    // ── Confetti ──────────────────────────────────────────────
+    const COLORS = ['#2099A8','#1A6272','#F2A043','#CBE9ED','#E5D0A8','#1A4D5C','#ffffff'];
+    function shootConfetti() {
+      const c = document.getElementById('confettiContainer');
+      c.innerHTML = '';
+      for (let i = 0; i < 70; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.cssText = `
+          left:${Math.random()*100}%;top:-10px;
+          background:${COLORS[Math.floor(Math.random()*COLORS.length)]};
+          width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;
+          border-radius:${Math.random()>.5?'50%':'2px'};
+          animation-duration:${1.5+Math.random()*1.5}s;
+          animation-delay:${Math.random()*.5}s;
+        `;
+        c.appendChild(p);
+      }
+      setTimeout(() => { c.innerHTML = ''; }, 3500);
+    }
+
+    // ── Utils ─────────────────────────────────────────────────
+    function formatTime(d) {
+      const mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+      const dd = d.getDate();
+      const hh = String(d.getHours()).padStart(2,'0');
+      const mi = String(d.getMinutes()).padStart(2,'0');
+      return `${mo} ${dd}, ${hh}:${mi}`;
+    }
+
+    // ── Init ──────────────────────────────────────────────────
+    render();
+    if (rewardPending) setTimeout(showReward, 400);
+  </script>
+</body>
+</html>
